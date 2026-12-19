@@ -57,19 +57,13 @@
 
   if (!hasG) return;
 
-  /* ---------- smooth scroll ---------- */
-  let lenis = null;
-  if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: .2, wheelMultiplier: 1.1 });
-    lenis.on('scroll', ScrollTrigger.update);
-    gsap.ticker.add((t) => lenis.raf(t * 1000));
-    gsap.ticker.lagSmoothing(0);
-  }
+  /* ---------- in-page links: native smooth scroll ---------- */
   $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
     const id = a.getAttribute('href'); const el = id === '#top' ? 0 : $(id);
     if (el === null) return;
     e.preventDefault();
-    if (lenis) lenis.scrollTo(el, { duration: 1.6 }); else (el === 0 ? scrollTo(0, 0) : el.scrollIntoView());
+    const b = reduce ? 'auto' : 'smooth';
+    el === 0 ? scrollTo({ top: 0, behavior: b }) : el.scrollIntoView({ behavior: b });
   }));
 
   /* ---------- cursor + magnetic buttons ---------- */
@@ -122,7 +116,8 @@
   // hero: the wall drifts slowly and leans away from the cursor; on scroll it pushes in and the name lifts away
   if (!reduce) {
     gsap.set(sheetIn, { xPercent: -50, yPercent: -50, rotation: -9 });
-    gsap.to(sheetIn, { y: -320, x: -140, duration: 40, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    const drift = gsap.to(sheetIn, { y: -320, x: -140, duration: 40, ease: 'sine.inOut', yoyo: true, repeat: -1 });
+    ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top', onToggle: (s) => s.isActive ? drift.play() : drift.pause() });
     const px = gsap.quickTo('.sheet', 'x', { duration: 1.2, ease: 'power3' }), py = gsap.quickTo('.sheet', 'y', { duration: 1.2, ease: 'power3' });
     if (!touch) hero.addEventListener('pointermove', (e) => { px((e.clientX / innerWidth - .5) * -40); py((e.clientY / innerHeight - .5) * -30); });
     const st = { trigger: hero, start: 'top top', end: 'bottom top', scrub: true };
