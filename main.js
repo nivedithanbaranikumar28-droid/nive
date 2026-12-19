@@ -7,15 +7,6 @@
   if (hasG) gsap.registerPlugin(ScrollTrigger, SplitText);
   const two = (n) => String(Math.floor(n)).padStart(2, '0');
 
-  /* ---------- film grain texture ---------- */
-  {
-    const c = document.createElement('canvas'); c.width = c.height = 160;
-    const x = c.getContext('2d'), d = x.createImageData(160, 160);
-    for (let i = 0; i < d.data.length; i += 4) { const v = Math.random() * 255; d.data[i] = d.data[i + 1] = d.data[i + 2] = v; d.data[i + 3] = 255; }
-    x.putImageData(d, 0, 0);
-    const g = $('.grain'); if (g) g.style.backgroundImage = `url(${c.toDataURL()})`;
-  }
-
   /* ---------- lightbox ---------- */
   const box = $('#lightbox'), boxImg = $('img', box);
   const openBox = (src, alt) => { boxImg.src = src; boxImg.alt = alt || ''; box.hidden = false; $('button', box).focus(); };
@@ -32,7 +23,7 @@
   ];
   const hero = $('.hero'), sheetIn = $('.sheet-in');
   let tiles = '';
-  for (let i = 0; i < 48; i++) {
+  for (let i = 0; i < 32; i++) {
     const [f, l] = work[(i * 7) % work.length];
     tiles += '<figure data-l="' + l + '" data-n="' + two(i + 1) + 'A"><img src="assets/work/t/' + f + '.webp" data-full="assets/work/' + f + '.webp" alt="' + l + '" width="480" height="600"></figure>';
   }
@@ -64,12 +55,12 @@
     });
   });
 
-  if (!hasG) { $('#leader').remove(); return; }
+  if (!hasG) return;
 
   /* ---------- smooth scroll ---------- */
   let lenis = null;
   if (!reduce && window.Lenis) {
-    lenis = new Lenis({ lerp: .09 });
+    lenis = new Lenis({ lerp: .2, wheelMultiplier: 1.1 });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -119,27 +110,14 @@
   $$('[data-chap]').forEach((sec) => ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', onToggle: (s) => { if (s.isActive) chap.textContent = sec.dataset.chap; } }));
 
   /* ---------- intro: film leader 3-2-1, then the hero comes up ---------- */
-  const leader = $('#leader');
-  const heroIn = () => {
+    const heroIn = () => {
     const tl = gsap.timeline();
     tl.from('.h-name span', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12 })
       .from('.sheet', { scale: 1.3, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0)
       .from('.h-kicker span, .h-hint', { opacity: 0, y: 12, stagger: .06, duration: .6 }, .3)
       .from('.h-left > *, .h-quotes li', { opacity: 0, y: 26, stagger: .07, duration: .8, ease: 'power3.out' }, .4);
   };
-  let seen = false; try { seen = !!sessionStorage.getItem('nb-seen'); sessionStorage.setItem('nb-seen', 1); } catch (e) {}
-  if (reduce || seen) { leader.remove(); if (!reduce) heroIn(); }
-  else {
-    if (lenis) lenis.stop();
-    const n = $('#leaderN'), tl = gsap.timeline({ onComplete: () => { leader.remove(); if (lenis) lenis.start(); } });
-    [3, 2, 1].forEach((v, i) => {
-      tl.call(() => { n.textContent = v; }, null, i * .5)
-        .fromTo('#sweep', { strokeDashoffset: 251.3 }, { strokeDashoffset: 0, duration: .5, ease: 'none' }, i * .5);
-    });
-    tl.to(leader, { clipPath: 'inset(50% 0 50% 0)', duration: .7, ease: 'expo.inOut' }, 1.5)
-      .call(heroIn, null, 1.75);
-    leader.addEventListener('click', () => tl.progress(1));
-  }
+    if (!reduce) heroIn();
 
   // hero: the wall drifts slowly and leans away from the cursor; on scroll it pushes in and the name lifts away
   if (!reduce) {
@@ -190,33 +168,20 @@
   });
   const titles = panels.map((p) => SplitText.create($('.p-title', p), { type: 'words,lines', mask: 'lines', linesClass: 'line' }));
 
-  const mm = gsap.matchMedia();
-  mm.add('(min-width: 961px)', () => {
-    const dist = () => track.scrollWidth - innerWidth;
-    const reel = gsap.to(track, { x: () => -dist(), ease: 'none', scrollTrigger: { trigger: '.reel-pin', pin: true, scrub: 1, start: 'top top', end: () => '+=' + dist(), invalidateOnRefresh: true } });
-    panels.forEach((p, i) => {
-      const ca = i === 0 ? { trigger: '.reel-pin', start: 'top 70%' } : { trigger: p, containerAnimation: reel, start: 'left 85%' };
-      gsap.from(titles[i].words, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .05, scrollTrigger: ca });
-      gsap.from($$('.p-txt > p, .kpis, blockquote', p), { opacity: 0, y: 24, stagger: .06, duration: .7, scrollTrigger: ca });
-      gsap.fromTo($('.p-num', p), { xPercent: 40 }, { xPercent: -30, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left right', end: 'right left', scrub: true } });
-      if (i > 0) gsap.fromTo($('.p-media', p), { clipPath: 'inset(0 0 0 100%)' }, { clipPath: 'inset(0 0 0 0%)', ease: 'none', scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left 95%', end: 'left 35%', scrub: true } });
-      const ss = $('.scrollshot', p);
-      if (ss) gsap.to($$('img', ss), { yPercent: -66, ease: 'none', scrollTrigger: { trigger: p, containerAnimation: reel, start: 'left 60%', end: 'right 40%', scrub: true } });
-      if (i === 0) counters(p, { trigger: p, start: 'top 60%' });
-    });
-    gsap.from('.fan', { y: 160, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.reel-pin', start: 'top 70%' } });
-    gsap.from('.devices .desk', { y: 80, opacity: 0, duration: 1, scrollTrigger: { trigger: '#s3', containerAnimation: reel, start: 'left 70%' } });
-    gsap.from('.devices .phone', { y: 160, rotation: 8, opacity: 0, duration: 1.1, delay: .15, ease: 'expo.out', scrollTrigger: { trigger: '#s3', containerAnimation: reel, start: 'left 70%' } });
+  panels.forEach((p, i) => {
+    const st = { trigger: p, start: 'top 78%' };
+    gsap.from(titles[i].words, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .05, scrollTrigger: st });
+    gsap.from($$('.p-txt > p, .kpis, blockquote, .slate', p), { opacity: 0, y: 24, stagger: .06, duration: .7, scrollTrigger: st });
+    gsap.fromTo($('.p-media', p), { clipPath: 'inset(12% 12% 12% 12% round 14px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'top 40%', scrub: true } });
+    gsap.fromTo($('.p-num', p), { yPercent: 25 }, { yPercent: -25, ease: 'none', scrollTrigger: { trigger: p, start: 'top bottom', end: 'bottom top', scrub: true } });
+    const fan = $('.fan', p);
+    if (fan) gsap.from(fan, { y: 120, opacity: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: p, start: 'top 70%' } });
+    const ss = $('.scrollshot', p);
+    if (ss) gsap.to($$('img', ss), { yPercent: -66, ease: 'none', scrollTrigger: { trigger: p, start: 'top 70%', end: 'bottom 30%', scrub: true } });
+    if (i === 0) counters(p, { trigger: p, start: 'top 60%' });
   });
-  mm.add('(max-width: 960px)', () => {
-    panels.forEach((p, i) => {
-      gsap.from(titles[i].words, { yPercent: 110, duration: .9, ease: 'expo.out', stagger: .05, scrollTrigger: { trigger: p, start: 'top 75%' } });
-      gsap.fromTo($('.p-media', p), { clipPath: 'inset(15% 15% 15% 15% round 18px)' }, { clipPath: 'inset(0% 0% 0% 0% round 0px)', ease: 'none', scrollTrigger: { trigger: p, start: 'top 95%', end: 'top 35%', scrub: true } });
-      const ss = $('.scrollshot', p);
-      if (ss) gsap.to($$('img', ss), { yPercent: -66, ease: 'none', scrollTrigger: { trigger: p, start: 'top 70%', end: 'bottom 30%', scrub: true } });
-      if (i === 0) counters(p, { trigger: p, start: 'top 60%' });
-    });
-  });
+  gsap.from('.devices .desk', { y: 80, opacity: 0, duration: 1, scrollTrigger: { trigger: '#s3', start: 'top 70%' } });
+  gsap.from('.devices .phone', { y: 160, rotation: 8, opacity: 0, duration: 1.1, delay: .15, ease: 'expo.out', scrollTrigger: { trigger: '#s3', start: 'top 70%' } });
 
   /* ---------- Vietnam fan: each slide takes a turn at the front ---------- */
   {
