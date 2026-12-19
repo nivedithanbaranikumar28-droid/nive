@@ -30,6 +30,43 @@
     cur = best; carN.textContent = `${cur + 1} / ${slides.length}`;
   }, { passive: true });
 
+  // carousel slides on its own every 3s; pauses on hover, touch or focus
+  const autoplay = (el, step, ms) => {
+    let t = null, held = false;
+    const run = () => { if (!held && !document.hidden) step(); };
+    const start = () => { if (!reduce && !t) t = setInterval(run, ms); };
+    ['mouseenter', 'touchstart', 'focusin'].forEach((e) => el.addEventListener(e, () => { held = true; }, { passive: true }));
+    ['mouseleave', 'touchend', 'focusout'].forEach((e) => el.addEventListener(e, () => { held = false; }, { passive: true }));
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) start(); else { clearInterval(t); t = null; } }, { threshold: .4 }).observe(el);
+  };
+  autoplay(car.closest('.scene') || car, () => go(cur + 1 >= slides.length ? 0 : cur + 1), 3000);
+
+  // "My list" row: arrows + a gentle auto-slide
+  const ml = $('#ml');
+  const mlStep = (d) => {
+    const w = ml.querySelector('.card').getBoundingClientRect().width + 14;
+    const end = ml.scrollLeft + ml.clientWidth >= ml.scrollWidth - 4;
+    ml.scrollTo({ left: d > 0 && end ? 0 : ml.scrollLeft + d * w, behavior: reduce ? 'auto' : 'smooth' });
+  };
+  $('#mlPrev').addEventListener('click', () => mlStep(-1));
+  $('#mlNext').addEventListener('click', () => mlStep(1));
+  if (ml.scrollWidth > ml.clientWidth + 4) autoplay(ml.parentElement, () => mlStep(1), 3500);
+
+  // film strips: tracking numbers
+  ['#st1', '#st2'].forEach((id, k) => {
+    const el = $(id); if (!el) return;
+    let h = '';
+    for (let i = 0; i < 40; i++) h += '<span>' + (k ? 'NB ' : 'REEL ') + String(i * 7 + 12).padStart(3, '0') + ' · ' + two(i % 24) + ':' + two((i * 13) % 60) + '</span>';
+    el.innerHTML = h + h;
+  });
+
+  // side dots follow the section in view
+  const dots = $$('.dots a');
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) dots.forEach((d) => d.classList.toggle('on', d.getAttribute('href') === '#' + e.target.id));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  dots.forEach((d) => { const t = document.getElementById(d.getAttribute('href').slice(1)); if (t) io.observe(t); });
+
   // creative wall filters
   $$('.filters button').forEach((b) => b.addEventListener('click', () => {
     $$('.filters button').forEach((x) => x.classList.toggle('on', x === b));
@@ -63,22 +100,23 @@
     gsap.to('#bars i:first-child', { yPercent: -100, duration: 1.2, ease: 'power3.inOut', delay: .15 });
     gsap.to('#bars i:last-child', { yPercent: 100, duration: 1.2, ease: 'power3.inOut', delay: .15, onComplete: () => $('#bars').remove() });
     gsap.from('.hl', { y: 110, opacity: 0, duration: 1.1, ease: 'power4.out', stagger: .14, delay: .7 });
-    gsap.from('.hero-sub, .hero-in > .tc', { opacity: 0, y: 20, duration: .8, delay: 1.2 });
+    gsap.from('.bill > :not(h1), .reviews > *', { opacity: 0, y: 20, duration: .8, stagger: .06, delay: 1.1 });
+    gsap.from('.mylist .card', { opacity: 0, x: 60, duration: .9, stagger: .06, ease: 'power3.out', delay: 1.3 });
     gsap.to('#bg', { scale: 1, duration: 2.6, ease: 'power2.out' });
     gsap.to('#bg', { yPercent: 18, ease: 'none', scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true } });
 
-    // two rows of work drifting in opposite directions, nudged by scroll
-    $$('.reelstrip .row').forEach((row) => {
-      const tr = $('.tr', row); tr.innerHTML += tr.innerHTML;
-      const dir = +row.dataset.dir;
-      gsap.fromTo(tr, { xPercent: dir < 0 ? 0 : -50 }, { xPercent: dir < 0 ? -50 : 0, duration: 40, ease: 'none', repeat: -1 });
+    // film strips move opposite ways with scroll
+    $$('.st').forEach((el) => {
+      const rev = el.classList.contains('rev');
+      gsap.fromTo(el, { xPercent: rev ? -30 : 0 }, { xPercent: rev ? 0 : -30, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
     });
 
-    // counters
-    $$('[data-n]').forEach((b) => {
-      const o = { v: 0 }, n = +b.dataset.n, d = +b.dataset.d, s = b.dataset.s || '';
-      gsap.to(o, { v: n, duration: 1.6, ease: 'power2.out', scrollTrigger: { trigger: b, start: 'top 90%' }, onUpdate: () => { b.textContent = o.v.toFixed(d) + s; } });
-    });
+    // statement lights up word by word
+    const say = $('#say');
+    if (say) {
+      say.innerHTML = say.textContent.split(' ').map((w) => '<span class="w">' + w + '</span>').join(' ');
+      gsap.to('#say .w', { opacity: 1, stagger: .1, ease: 'none', scrollTrigger: { trigger: say, start: 'top 80%', end: 'bottom 45%', scrub: true } });
+    }
 
     // stacking scenes on desktop
     const mm = gsap.matchMedia();
