@@ -53,6 +53,17 @@
   // on touch screens, a few tiles light up in turn on their own
   if (touch && !reduce) setInterval(() => light(figs[Math.floor(Math.random() * figs.length)]), 1400);
 
+  /* ---------- reels: play when on screen, sound toggle ---------- */
+  $$('.rphone').forEach((ph) => {
+    const v = $('video', ph), b = $('.snd', ph);
+    new IntersectionObserver(([e]) => { if (e.isIntersecting && !reduce) v.play().catch(() => {}); else v.pause(); }, { threshold: .35 }).observe(v);
+    b.addEventListener('click', () => {
+      $$('.rphone video').forEach((o) => { if (o !== v) { o.muted = true; $('.snd', o.parentElement).textContent = '🔇'; } });
+      v.muted = !v.muted; b.textContent = v.muted ? '🔇' : '🔊'; b.setAttribute('aria-label', v.muted ? 'Sound on' : 'Sound off');
+      if (!v.muted) v.play().catch(() => {});
+    });
+  });
+
   if (!hasG) { $('#leader').remove(); return; }
 
   /* ---------- smooth scroll ---------- */
@@ -111,7 +122,7 @@
   const leader = $('#leader');
   const heroIn = () => {
     const tl = gsap.timeline();
-    tl.from('.h-name span', { yPercent: 60, opacity: 0, filter: 'blur(14px)', duration: 1.2, ease: 'expo.out', stagger: .12 })
+    tl.from('.h-name span', { yPercent: 60, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12 })
       .from('.sheet', { scale: 1.3, opacity: 0, duration: 1.6, ease: 'expo.out' }, 0)
       .from('.h-kicker span, .h-hint', { opacity: 0, y: 12, stagger: .06, duration: .6 }, .3)
       .from('.h-left > *, .h-quotes li', { opacity: 0, y: 26, stagger: .07, duration: .8, ease: 'power3.out' }, .4);
@@ -209,17 +220,19 @@
 
   /* ---------- Vietnam fan: each slide takes a turn at the front ---------- */
   {
-    const fan = $('#fan2'), cards = $$('img', fan);
-    let k = 2, hov = false;
-    const front = () => cards.forEach((c, i) => c.classList.toggle('front', i === k));
-    front();
-    fan.addEventListener('mouseenter', () => { hov = true; });
-    fan.addEventListener('mouseleave', () => { hov = false; });
-    setInterval(() => { if (!hov && !document.hidden) { k = (k + 1) % cards.length; front(); } }, 2200);
+    $$('.fan5, .fan3').forEach((fan, n) => {
+      const cards = $$('img', fan);
+      let k = Math.floor(cards.length / 2), hov = false;
+      const front = () => cards.forEach((c, i) => c.classList.toggle('front', i === k));
+      front();
+      fan.addEventListener('mouseenter', () => { hov = true; });
+      fan.addEventListener('mouseleave', () => { hov = false; });
+      setTimeout(() => setInterval(() => { if (!hov && !document.hidden) { k = (k + 1) % cards.length; front(); } }, 2200), n * 500);
+    });
   }
 
   /* ---------- rolling credits ---------- */
-  gsap.utils.toArray('.roll > *').forEach((el) => gsap.from(el, { opacity: 0, y: 40, filter: 'blur(8px)', duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
+  gsap.utils.toArray('.roll > *').forEach((el) => gsap.from(el, { opacity: 0, y: 40, duration: .9, ease: 'power3.out', scrollTrigger: { trigger: el, start: 'top 92%' } }));
 
   /* ---------- creative wall: columns drift at different speeds ---------- */
   const cols = $$('.col');
