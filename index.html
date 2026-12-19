@@ -11,248 +11,277 @@
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/favicon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/anton.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
+<script>document.documentElement.classList.add('js')</script>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
 <body>
-<div class="bars" id="bars" aria-hidden="true"><i></i><i></i></div>
+
+<!-- film leader intro -->
+<div class="leader" id="leader" aria-hidden="true">
+  <svg viewBox="0 0 200 200"><circle class="lr-ring" cx="100" cy="100" r="80"/><circle class="lr-sweep" id="sweep" cx="100" cy="100" r="40"/><line x1="0" y1="100" x2="200" y2="100"/><line x1="100" y1="0" x2="100" y2="200"/></svg>
+  <span class="lr-n" id="leaderN">3</span>
+  <span class="lr-skip mono">Click to skip</span>
+</div>
+
+<div class="leak" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="vignette" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"><span></span></div>
 
 <header class="top">
-  <a class="brand" href="#top">NB</a>
-  <span class="rec tc"><i></i><span id="tc">00:00:00:00</span></span>
-  <nav class="tc"><a href="#work">Work</a><a href="#wall">Creative</a><a href="#ai">AI</a><a href="#about">About</a></nav>
-  <a class="hire" href="#contact">Let's talk</a>
+  <a class="brand" href="#top" data-mag>NB</a>
+  <nav class="mono"><a href="#work">Work</a><a href="#wall">Creative</a><a href="#ai">AI</a><a href="#about">About</a></nav>
+  <a class="hire" href="#contact" data-mag>Let's talk</a>
 </header>
+
+<div class="runtime mono" aria-hidden="true"><span class="rec"><i></i>REC</span><span id="tc">00:00:00:00</span><span class="bar"><i id="prog"></i></span><span id="chap">Intro</span></div>
 
 <main id="top">
 
-<section class="hero">
-  <div class="bg" id="bg"></div>
-  <div class="hero-in">
-    <div class="bill">
-      <p class="tc">Portfolio · 2026</p>
-      <h1 class="big"><span class="hl">Nivedithan</span><span class="hl r">Baranikumar</span></h1>
-      <p class="metaline"><span class="avail">Open to roles from Jan 2027</span><span>Social media</span><span>Video</span><span>Websites</span><span>Chennai</span></p>
-      <p class="lede">I plan, design and post social media, shoot and edit video, and build websites for real clients. Final-year BSc Visual Communication at SRM IST.</p>
-      <div class="cta"><a class="play" href="#work"><span>▶</span> Watch the work</a><a class="ghost" href="assets/Nivedithan-Baranikumar-Portfolio.pdf" target="_blank" rel="noopener">+ Portfolio PDF</a></div>
+<section class="hero" data-chap="Intro">
+  <div class="sheet" id="sheet" aria-hidden="true"><div class="sheet-in"></div></div>
+  <p class="h-kicker mono"><span>Portfolio</span><span>2026</span><span>Chennai, India</span></p>
+  <h1 class="h-name"><span class="l1">Nivedithan</span><span class="l2">Baranikumar</span></h1>
+  <div class="h-foot">
+    <div class="h-left">
+      <p class="h-avail mono"><i></i>Open to roles from January 2027</p>
+      <p class="h-lede">Social media, video and websites, made for real clients.</p>
+      <div class="cta"><a class="btn fill" href="#work" data-mag><span>▶</span> Watch the work</a><a class="btn" href="assets/Nivedithan-Baranikumar-Portfolio.pdf" target="_blank" rel="noopener" data-mag>Portfolio PDF ↓</a></div>
     </div>
-    <aside class="reviews" aria-label="Results and feedback">
-      <div><p class="stars">★★★★★</p><p class="tc">Founder, Aaru Trips &amp; Travels</p><p class="q">"He's doing brilliant work for us."</p></div>
-      <div><p class="stars">★★★★★</p><p class="tc">Instagram, month one</p><p class="q">1.2K followers, 7.16% engagement</p></div>
-      <div><p class="stars">★★★★★</p><p class="tc">Google Lighthouse</p><p class="q">98 to 100 on the EESAN site</p></div>
-    </aside>
+    <ul class="h-quotes">
+      <li><span class="stars">★★★★★</span><b>"He's doing brilliant work for us."</b><em class="mono">Founder, Aaru Trips &amp; Travels</em></li>
+      <li><span class="stars">★★★★★</span><b>1.2K followers, 7.16% engagement</b><em class="mono">Instagram, month one</em></li>
+      <li><span class="stars">★★★★★</span><b>Lighthouse 98 to 100</b><em class="mono">EESAN website</em></li>
+    </ul>
   </div>
-  <div class="mylist">
-    <div class="ml-head"><p class="tc">My list</p><div class="ml-nav"><button type="button" id="mlPrev" aria-label="Scroll list left">←</button><button type="button" id="mlNext" aria-label="Scroll list right">→</button></div></div>
-    <div class="ml-track" id="ml">
-      <a class="card" href="#s1"><img src="assets/work/aaru-1.jpg" alt=""><span><b>Aaru Trips &amp; Travels</b><em class="tc">Social media · 2026</em></span></a>
-      <a class="card" href="#s2"><img src="assets/work/caro-1.jpg" alt=""><span><b>Vietnam carousel</b><em class="tc">Carousel · 2026</em></span></a>
-      <a class="card" href="#s3"><img src="assets/work/p-eesan.jpg" alt=""><span><b>EESAN</b><em class="tc">Logo + website · 2026</em></span></a>
-      <a class="card" href="#s4"><img src="assets/work/p-junk.jpg" alt=""><span><b>Junk Shark</b><em class="tc">Website · 2025</em></span></a>
-      <a class="card" href="#s5"><img src="assets/work/p-ess.jpg" alt=""><span><b>Enterprise Self Storage</b><em class="tc">Website · 2025</em></span></a>
-      <a class="card" href="#s6"><img src="assets/work/caro-6.jpg" alt=""><span><b>Video, film and more</b><em class="tc">Reels · films · print</em></span></a>
-      <a class="card" href="#wall"><img src="assets/work/aaru-2.jpg" alt=""><span><b>Creative wall</b><em class="tc">14 pieces</em></span></a>
+  <p class="h-hint mono">Hover the wall to light up the work</p>
+</section>
+
+<section class="marquee" aria-hidden="true">
+  <div class="mq"><div class="mq-in"><span>Social media</span><i>●</i><span class="o">Video</span><i>●</i><span>Websites</span><i>●</i><span class="o">Meta Ads</span><i>●</i><span>Content</span><i>●</i><span class="o">Design</span><i>●</i></div></div>
+  <div class="mq rev"><div class="mq-in"><span class="o">Shoot</span><i>●</i><span>Edit</span><i>●</i><span class="o">Post</span><i>●</i><span>Measure</span><i>●</i><span class="o">Repeat</span><i>●</i><span>Framer</span><i>●</i></div></div>
+</section>
+
+<section class="statement" data-chap="Intro">
+  <p class="st-k mono">Before we roll</p>
+  <p id="say">Every project here was made for a real client, with a real deadline. Most of it is <em>live</em>, so click through and see it working.</p>
+</section>
+
+<section class="work" id="work" data-chap="Work">
+  <div class="work-head">
+    <p class="mono">Selected work · 5 scenes · 2025 – 2026</p>
+    <h2 class="big split-chars">Now showing</h2>
+  </div>
+  <div class="reel-pin">
+    <div class="reel-track" id="track">
+
+      <article class="panel" id="s1">
+        <span class="p-num">01</span>
+        <div class="p-txt">
+          <p class="slate mono"><span>Scene 01</span><span>Social media</span><span>2026</span></p>
+          <h3 class="p-title">Aaru Trips &amp; Travels</h3>
+          <p>Aaru sells holiday packages to Andaman, Shimla, Malaysia and Mauritius. They had good trips and almost no presence online, so I took on their social media end to end.</p>
+          <p>One poster layout I set up and reused, so a new package goes out fast and still looks like Aaru.</p>
+          <div class="kpis"><div><b data-n="1.2" data-d="1" data-s="K">1.2K</b><span class="mono">followers, month one</span></div><div><b data-n="7.16" data-d="2" data-s="%">7.16%</b><span class="mono">engagement</span></div><div><b data-n="4.8" data-d="1" data-s="K">4.8K</b><span class="mono">video views</span></div></div>
+          <p class="meta mono">Strategy · design · captions · scheduling · reporting</p>
+        </div>
+        <div class="p-media fan">
+          <img class="zoom" src="assets/work/aaru-1.webp" alt="Aaru Andaman package poster" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/aaru-2.webp" alt="Aaru Shimla and Manali package poster" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/aaru-3.webp" alt="Aaru Malaysia package poster" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/aaru-4.webp" alt="Aaru Mauritius package poster" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="panel" id="s2">
+        <span class="p-num">02</span>
+        <div class="p-txt">
+          <p class="slate mono"><span>Scene 02</span><span>Carousel for Aaru</span><span>2026</span></p>
+          <h3 class="p-title">Honeymoon spots in Vietnam</h3>
+          <p>A seven-slide carousel in a quieter style than the posters: one big title per slide, a full photo behind it and a short line underneath. The last slide asks people to plan the trip with Aaru.</p>
+          <p>From 19 June to 18 July 2026 the account posted every day, with no paid follower campaigns.</p>
+          <blockquote>"He's doing brilliant work for us."<cite class="mono">Founder, Aaru Trips &amp; Travels</cite></blockquote>
+        </div>
+        <div class="p-media fan fan5" id="fan2">
+          <img class="zoom" src="assets/work/caro-1.webp" alt="Vietnam carousel, cover" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/caro-2.webp" alt="Vietnam carousel, slide 2" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/caro-3.webp" alt="Vietnam carousel, slide 3" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/caro-5.webp" alt="Vietnam carousel, slide 5" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <img class="zoom" src="assets/work/caro-7.webp" alt="Vietnam carousel, last slide" data-cursor="View" width="700" height="875" loading="lazy" decoding="async">
+          <span class="fan-n mono" id="fanN">7 slides · hover to spread</span>
+        </div>
+      </article>
+
+      <article class="panel" id="s3">
+        <span class="p-num">03</span>
+        <div class="p-txt">
+          <p class="slate mono"><span>Scene 03</span><span>Logo and website</span><span>Dec 2026</span></p>
+          <h3 class="p-title">EESAN – Beyond Journey</h3>
+          <p>A friend's taxi business near Chengalpattu, with three cars. Their logo only existed as a low-quality image, so I redrew it as a clean vector and built the website around its navy, red and gold.</p>
+          <p>15 pages, photos of their own cars, "call for a quote" instead of prices, Call and WhatsApp buttons where people need them. Domain, hosting and Search Console too.</p>
+          <p class="meta mono">Logo · design · build · launch · <a href="https://eesanbeyondjourney.com" target="_blank" rel="noopener">eesanbeyondjourney.com ↗</a></p>
+        </div>
+        <div class="p-media devices">
+          <img class="zoom desk" src="assets/work/eesan-desktop.webp" alt="EESAN website on desktop" data-cursor="View" width="1200" height="750" loading="lazy" decoding="async">
+          <img class="zoom phone" src="assets/work/eesan-mobile.webp" alt="EESAN website on mobile" data-cursor="View" width="390" height="844" loading="lazy" decoding="async">
+          <img class="logo" src="assets/work/eesan-logo.webp" alt="EESAN Beyond Journey logo, redrawn as vector" width="1200" height="204" loading="lazy" decoding="async">
+        </div>
+      </article>
+
+      <article class="panel" id="s4">
+        <span class="p-num">04</span>
+        <div class="p-txt">
+          <p class="slate mono"><span>Scene 04</span><span>Web design for FX Media</span><span>2025</span></p>
+          <h3 class="p-title">Junk Shark</h3>
+          <p>A junk removal company in Los Angeles. People land on a site like this standing next to a pile of stuff they want gone, so it says what the company does straight away and makes booking easy.</p>
+          <p>A one-line headline, services grouped the way customers think, the shark mascot in orange and navy, and a quote button at every stopping point.</p>
+          <p class="meta mono">Design and build in Framer · <a href="https://junk-shark.com" target="_blank" rel="noopener">junk-shark.com ↗</a></p>
+        </div>
+        <div class="p-media browser">
+          <div class="chrome"><i></i><i></i><i></i><span class="mono">junk-shark.com</span></div>
+          <div class="scrollshot"><img class="zoom" src="assets/work/junk-1.webp" alt="Junk Shark home page" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"><img class="zoom" src="assets/work/junk-2.webp" alt="Junk Shark services" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"><img class="zoom" src="assets/work/junk-3.webp" alt="Junk Shark mascot section" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+
+      <article class="panel" id="s5">
+        <span class="p-num">05</span>
+        <div class="p-txt">
+          <p class="slate mono"><span>Scene 05</span><span>Web design for FX Media</span><span>2025</span></p>
+          <h3 class="p-title">Enterprise Self Storage</h3>
+          <p>A self storage company with several sites in California. There's a lot of practical detail to get across (locations, unit sizes, paying online, reserving a unit), and the job was to make it feel simple.</p>
+          <p>CMS pages for each location, enquiry forms on every page and on-page SEO, with their brand green throughout.</p>
+          <p class="meta mono">Design and build in Framer, CMS · <a href="https://enterpriseselfstorage.com" target="_blank" rel="noopener">enterpriseselfstorage.com ↗</a></p>
+        </div>
+        <div class="p-media browser">
+          <div class="chrome"><i></i><i></i><i></i><span class="mono">enterpriseselfstorage.com</span></div>
+          <div class="scrollshot"><img class="zoom" src="assets/work/ess-1.webp" alt="Enterprise Self Storage home page" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"><img class="zoom" src="assets/work/ess-2.webp" alt="Enterprise Self Storage location section" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"><img class="zoom" src="assets/work/ess-3.webp" alt="Enterprise Self Storage call to action" data-cursor="View" width="1200" height="651" loading="lazy" decoding="async"></div>
+        </div>
+      </article>
+
     </div>
   </div>
 </section>
 
-<div class="strip" aria-hidden="true"><div class="st" id="st1"></div></div>
+<section class="credits-roll" id="films" data-chap="Video &amp; film">
+  <p class="mono cr-k">Scene 06 · Video, film and other work · 2025 – 2026</p>
+  <h2 class="big split-chars">Also starring</h2>
+  <div class="roll">
+    <h3 class="rh">Video</h3>
+    <p><span>Aaru brand promo</span><b>15s reel · shot on Sony a7 IV · edited in Premiere Pro</b></p>
+    <p><span>Yercaud destination reel</span><b>Travel reel for Aaru Trips &amp; Travels</b></p>
+    <p><span>Event coverage</span><b>Edits for London councillor Kumar Anand, incl. Sri Murugan Temple 50th anniversary</b></p>
+    <h3 class="rh">Short films</h3>
+    <p><span>Retake</span><b>Assistant director, actor</b></p>
+    <p><span>Penpal</span><b>Assistant director</b></p>
+    <p><span>Triplesome</span><b>Actor · released on YouTube</b></p>
+    <p><span>Happy Ending</span><b>Actor</b></p>
+    <h3 class="rh">Also designed</h3>
+    <p><span>JP's Biriyani</span><b>Menu card, reel posters, offer creatives</b></p>
+    <p><span>I&amp;E (Insurance and Estates)</span><b>Carousels and Meta ads for a 30-day Instagram growth campaign</b></p>
+    <p><span>Kumar Anand</span><b>Regular Instagram and Facebook posts</b></p>
+    <p class="cr-note mono">Full reels available on request</p>
+  </div>
+</section>
 
-
-
-<section class="statement"><p id="say">Every project here was made for a real client, with a real deadline. Most of it is live, so click through and see it working.</p></section>
-
-<div class="intro" id="work">
-  <h2 class="big">Selected<br>work</h2>
-  <p class="tc">6 scenes · 2025 – 2026</p>
-</div>
-
-<div class="scenes">
-
-  <article class="scene" id="s1">
-    <div class="txt">
-      <div class="slate tc"><span>Scene 01</span><span>Social media</span><span>2026</span></div>
-      <h3 class="big">Aaru Trips &amp; Travels</h3>
-      <p>Aaru sells holiday packages to Andaman, Shimla, Malaysia and Mauritius. They had good trips and almost no presence online, so I took on their social media end to end.</p>
-      <p>Each package poster carries a lot: where, how many nights, what's included, the price and how to book. I set up one layout and reused it, so a new package goes out quickly and still looks like Aaru.</p>
-      <dl class="meta"><dt class="tc">Role</dt><dd>Strategy, design, captions, scheduling, reporting</dd><dt class="tc">Tools</dt><dd>Photoshop, Canva, Buffer, Meta Business Suite</dd></dl>
-      <div class="kpis"><div><b>1.2K</b><span class="tc">followers, month one</span></div><div><b>7.16%</b><span class="tc">engagement</span></div><div><b>4.8K</b><span class="tc">video views</span></div></div>
-    </div>
-    <div class="pic posters">
-      <img class="zoomable" src="assets/work/aaru-1.jpg" alt="Aaru Andaman package poster"><img class="zoomable" src="assets/work/aaru-2.jpg" alt="Aaru Shimla and Manali package poster"><img class="zoomable" src="assets/work/aaru-3.jpg" alt="Aaru Malaysia package poster"><img class="zoomable" src="assets/work/aaru-4.jpg" alt="Aaru Mauritius package poster">
-    </div>
-  </article>
-
-  <article class="scene" id="s2">
-    <div class="txt">
-      <div class="slate tc"><span>Scene 02</span><span>Carousel for Aaru</span><span>2026</span></div>
-      <h3 class="big">Honeymoon spots in Vietnam</h3>
-      <p>A seven-slide carousel in a quieter style than the posters: one big title per slide, a full photo behind it and a short line underneath. The last slide asks people to plan the trip with Aaru.</p>
-      <p>Over 19 June to 18 July 2026 the account posted every day, with no paid follower campaigns.</p>
-      <blockquote>"He's doing brilliant work for us."<cite class="tc">Founder, Aaru Trips &amp; Travels</cite></blockquote>
-    </div>
-    <div class="pic carousel">
-      <div class="car-track" id="car">
-        <img class="zoomable" src="assets/work/caro-1.jpg" alt="Vietnam carousel slide 1"><img class="zoomable" src="assets/work/caro-2.jpg" alt="Vietnam carousel slide 2"><img class="zoomable" src="assets/work/caro-3.jpg" alt="Vietnam carousel slide 3"><img class="zoomable" src="assets/work/caro-4.jpg" alt="Vietnam carousel slide 4"><img class="zoomable" src="assets/work/caro-5.jpg" alt="Vietnam carousel slide 5"><img class="zoomable" src="assets/work/caro-6.jpg" alt="Vietnam carousel slide 6"><img class="zoomable" src="assets/work/caro-7.jpg" alt="Vietnam carousel slide 7">
-      </div>
-      <div class="car-nav"><button type="button" id="carPrev" aria-label="Previous slide">←</button><span class="tc" id="carN">1 / 7</span><button type="button" id="carNext" aria-label="Next slide">→</button></div>
-    </div>
-  </article>
-
-  <article class="scene" id="s3">
-    <div class="txt">
-      <div class="slate tc"><span>Scene 03</span><span>Logo and website</span><span>Dec 2026</span></div>
-      <h3 class="big">EESAN – Beyond Journey</h3>
-      <p>A friend's taxi business near Chengalpattu, with three cars. Their logo only existed as a low-quality image, so I redrew it as a clean vector and built the website around its navy, red and gold.</p>
-      <p>15 pages, photos of their own cars, "call for a quote" instead of prices, and Call and WhatsApp buttons where people need them. I handled the domain, hosting and Search Console too.</p>
-      <dl class="meta"><dt class="tc">Role</dt><dd>Logo, design, build, launch</dd><dt class="tc">Speed</dt><dd>Lighthouse 98 to 100</dd><dt class="tc">Live</dt><dd><a href="https://eesanbeyondjourney.com" target="_blank" rel="noopener">eesanbeyondjourney.com ↗</a></dd></dl>
-    </div>
-    <div class="pic eesan">
-      <div class="logo"><img src="assets/work/eesan-logo.jpg" alt="EESAN Beyond Journey logo, redrawn as vector"></div>
-      <img class="zoomable desk" src="assets/work/eesan-desktop.jpg" alt="EESAN website on desktop">
-      <img class="zoomable phone" src="assets/work/eesan-mobile.jpg" alt="EESAN website on mobile">
-    </div>
-  </article>
-
-  <article class="scene" id="s4">
-    <div class="txt">
-      <div class="slate tc"><span>Scene 04</span><span>Web design for FX Media</span><span>2025</span></div>
-      <h3 class="big">Junk Shark</h3>
-      <p>A junk removal company in Los Angeles. People land on a site like this standing next to a pile of stuff they want gone, so it says what the company does straight away and makes booking easy.</p>
-      <p>A one-line headline, services grouped the way customers think, the shark mascot in orange and navy, and a quote button at every stopping point.</p>
-      <dl class="meta"><dt class="tc">Role</dt><dd>Design and build in Framer</dd><dt class="tc">Live</dt><dd><a href="https://junk-shark.com" target="_blank" rel="noopener">junk-shark.com ↗</a></dd></dl>
-    </div>
-    <div class="pic shots">
-      <img class="zoomable main" src="assets/work/junk-1.jpg" alt="Junk Shark home page"><img class="zoomable" src="assets/work/junk-2.jpg" alt="Junk Shark services"><img class="zoomable" src="assets/work/junk-3.jpg" alt="Junk Shark mascot section">
-    </div>
-  </article>
-
-  <article class="scene" id="s5">
-    <div class="txt">
-      <div class="slate tc"><span>Scene 05</span><span>Web design for FX Media</span><span>2025</span></div>
-      <h3 class="big">Enterprise Self Storage</h3>
-      <p>A self storage company with several sites in California. There's a lot of practical detail to get across (locations, unit sizes, paying online, reserving a unit), and the job was to make it feel simple.</p>
-      <p>CMS pages for each location, enquiry forms on every page and on-page SEO. Their brand green runs through the whole site.</p>
-      <dl class="meta"><dt class="tc">Role</dt><dd>Design and build in Framer, CMS</dd><dt class="tc">Live</dt><dd><a href="https://enterpriseselfstorage.com" target="_blank" rel="noopener">enterpriseselfstorage.com ↗</a></dd></dl>
-    </div>
-    <div class="pic shots">
-      <img class="zoomable main" src="assets/work/ess-1.jpg" alt="Enterprise Self Storage home page"><img class="zoomable" src="assets/work/ess-2.jpg" alt="Enterprise Self Storage location section"><img class="zoomable" src="assets/work/ess-3.jpg" alt="Enterprise Self Storage call to action">
-    </div>
-  </article>
-
-  <article class="scene" id="s6">
-    <div class="txt wide">
-      <div class="slate tc"><span>Scene 06</span><span>Video, film and other work</span><span>2025 – 2026</span></div>
-      <h3 class="big">Video, film and more</h3>
-      <div class="credits3">
-        <div><h4>Video</h4><p><b>Aaru brand promo</b>15-second reel. Shot on a Sony a7 IV, edited in Premiere Pro.</p><p><b>Yercaud destination reel</b>Travel reel for Aaru Trips &amp; Travels.</p><p><b>Event coverage</b>Edits for London councillor Kumar Anand, including the Sri Murugan Temple 50th anniversary.</p></div>
-        <div><h4>Short films</h4><p><b>Retake</b>Assistant director and actor</p><p><b>Penpal</b>Assistant director</p><p><b>Triplesome</b>Actor, released on YouTube</p></div>
-        <div><h4>Also designed</h4><p><b>JP's Biriyani</b>Menu card, reel posters and offer creatives.</p><p><b>I&amp;E (Insurance and Estates)</b>Carousels and Meta ads for a 30-day Instagram growth campaign.</p><p><b>Kumar Anand</b>Regular Instagram and Facebook posts.</p></div>
-      </div>
-      <p class="tc" style="margin-top:auto;padding-top:18px">Full reels available on request</p>
-    </div>
-  </article>
-</div>
-
-<section class="wall" id="wall">
+<section class="wall" id="wall" data-chap="Creative">
   <div class="wall-head">
-    <h2 class="big">Creative wall</h2>
-    <div class="filters">
-      <button type="button" class="on" data-f="all">All</button>
-      <button type="button" data-f="poster">Posters</button>
-      <button type="button" data-f="carousel">Carousels</button>
-      <button type="button" data-f="web">Websites</button>
-    </div>
+    <h2 class="big split-chars">Creative wall</h2>
+    <p>Everything here was made for a real client. Tap any piece to see it bigger.</p>
   </div>
-  <p class="wall-sub">Everything here was made for a real client. Tap any piece to see it bigger.</p>
-  <div class="masonry" id="masonry">
-    <figure data-k="poster"><img class="zoomable" src="assets/work/aaru-1.jpg" alt="Aaru Andaman poster" loading="lazy"><figcaption class="tc">Aaru · Andaman package</figcaption></figure>
-    <figure data-k="web"><img class="zoomable" src="assets/work/eesan-desktop.jpg" alt="EESAN home page" loading="lazy"><figcaption class="tc">EESAN · Home page</figcaption></figure>
-    <figure data-k="carousel"><img class="zoomable" src="assets/work/caro-1.jpg" alt="Vietnam carousel cover" loading="lazy"><figcaption class="tc">Aaru · Vietnam carousel, cover</figcaption></figure>
-    <figure data-k="poster"><img class="zoomable" src="assets/work/aaru-2.jpg" alt="Aaru Shimla poster" loading="lazy"><figcaption class="tc">Aaru · Shimla &amp; Manali</figcaption></figure>
-    <figure data-k="web"><img class="zoomable" src="assets/work/junk-3.jpg" alt="Junk Shark mascot section" loading="lazy"><figcaption class="tc">Junk Shark · Mascot section</figcaption></figure>
-    <figure data-k="carousel"><img class="zoomable" src="assets/work/caro-3.jpg" alt="Vietnam carousel slide" loading="lazy"><figcaption class="tc">Aaru · Vietnam carousel</figcaption></figure>
-    <figure data-k="poster"><img class="zoomable" src="assets/work/aaru-3.jpg" alt="Aaru Malaysia poster" loading="lazy"><figcaption class="tc">Aaru · Malaysia package</figcaption></figure>
-    <figure data-k="web"><img class="zoomable" src="assets/work/eesan-mobile.jpg" alt="EESAN on mobile" loading="lazy"><figcaption class="tc">EESAN · Mobile</figcaption></figure>
-    <figure data-k="carousel"><img class="zoomable" src="assets/work/caro-5.jpg" alt="Vietnam carousel slide" loading="lazy"><figcaption class="tc">Aaru · Vietnam carousel</figcaption></figure>
-    <figure data-k="web"><img class="zoomable" src="assets/work/ess-2.jpg" alt="Enterprise Self Storage section" loading="lazy"><figcaption class="tc">Enterprise Self Storage</figcaption></figure>
-    <figure data-k="poster"><img class="zoomable" src="assets/work/aaru-4.jpg" alt="Aaru Mauritius poster" loading="lazy"><figcaption class="tc">Aaru · Mauritius package</figcaption></figure>
-    <figure data-k="carousel"><img class="zoomable" src="assets/work/caro-7.jpg" alt="Vietnam carousel last slide" loading="lazy"><figcaption class="tc">Aaru · Vietnam carousel, last slide</figcaption></figure>
-    <figure data-k="web"><img class="zoomable" src="assets/work/eesan-logo.jpg" alt="EESAN logo" loading="lazy"><figcaption class="tc">EESAN · Logo redraw</figcaption></figure>
-    <figure data-k="carousel"><img class="zoomable" src="assets/work/caro-6.jpg" alt="Vietnam carousel slide" loading="lazy"><figcaption class="tc">Aaru · Vietnam carousel</figcaption></figure>
+  <div class="cols" id="cols">
+    <div class="col">
+      <img class="zoom" src="assets/work/t/aaru-1.webp" data-full="assets/work/aaru-1.webp" alt="Aaru Andaman poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-3.webp" data-full="assets/work/caro-3.webp" alt="Vietnam carousel slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/p-junk.webp" data-full="assets/work/p-junk.webp" alt="Junk Shark website" data-cursor="View" width="400" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-4.webp" data-full="assets/work/aaru-4.webp" alt="Aaru Mauritius poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-7.webp" data-full="assets/work/caro-7.webp" alt="Vietnam carousel last slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async">
+    </div>
+    <div class="col">
+      <img class="zoom" src="assets/work/t/caro-1.webp" data-full="assets/work/caro-1.webp" alt="Vietnam carousel cover" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/eesan-mobile.webp" data-full="assets/work/eesan-mobile.webp" alt="EESAN on mobile" data-cursor="View" width="390" height="844" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-2.webp" data-full="assets/work/aaru-2.webp" alt="Aaru Shimla poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-5.webp" data-full="assets/work/caro-5.webp" alt="Vietnam carousel slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/p-ess.webp" data-full="assets/work/p-ess.webp" alt="Enterprise Self Storage website" data-cursor="View" width="400" height="600" loading="lazy" decoding="async">
+    </div>
+    <div class="col">
+      <img class="zoom" src="assets/work/t/p-eesan.webp" data-full="assets/work/p-eesan.webp" alt="EESAN website" data-cursor="View" width="400" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-3.webp" data-full="assets/work/aaru-3.webp" alt="Aaru Malaysia poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-6.webp" data-full="assets/work/caro-6.webp" alt="Vietnam carousel slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-2.webp" data-full="assets/work/caro-2.webp" alt="Vietnam carousel slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-1.webp" data-full="assets/work/aaru-1.webp" alt="Aaru Andaman poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async">
+    </div>
+    <div class="col">
+      <img class="zoom" src="assets/work/t/caro-4.webp" data-full="assets/work/caro-4.webp" alt="Vietnam carousel slide" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-2.webp" data-full="assets/work/aaru-2.webp" alt="Aaru Shimla poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/p-junk.webp" data-full="assets/work/p-junk.webp" alt="Junk Shark website" data-cursor="View" width="400" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/caro-1.webp" data-full="assets/work/caro-1.webp" alt="Vietnam carousel cover" data-cursor="View" width="480" height="600" loading="lazy" decoding="async"><img class="zoom" src="assets/work/t/aaru-3.webp" data-full="assets/work/aaru-3.webp" alt="Aaru Malaysia poster" data-cursor="View" width="480" height="600" loading="lazy" decoding="async">
+    </div>
   </div>
 </section>
 
-<div class="strip" aria-hidden="true"><div class="st rev" id="st2"></div></div>
-
-<section class="ai" id="ai">
-  <h2 class="big">How I use <em>AI</em></h2>
+<section class="ai" id="ai" data-chap="AI">
+  <p class="mono">Behind the scenes</p>
+  <h2 class="big split-chars">How I use <em>AI</em></h2>
   <p class="lead">AI does the slow parts so I can spend my time on the ideas and the edit. I check everything it makes before it goes out.</p>
-  <div class="reel">
-    <div><span class="tc">Claude</span><b>Writing + building</b><p>Scripts, captions and content plans that I rewrite in my own voice. I built the EESAN site and this one with Claude Code.</p></div>
-    <div><span class="tc">Gemini</span><b>Images + video</b><p>Visuals and short clips for concepts and drafts, mixed with my own footage and edits.</p></div>
-    <div><span class="tc">Higgsfield</span><b>Animation</b><p>Turning stills into motion for reels and short-form video.</p></div>
-    <div><span class="tc">My own setup</span><b>Script to video</b><p>A small Python pipeline: written script in, voiceover from an offline text-to-speech model, edit laid out. Idea to draft in an evening.</p></div>
-  </div>
-</section>
-
-<section class="credits" id="about">
-  <div class="cr-grid">
-    <img class="portrait" src="assets/profile.jpg" alt="Nivedithan Baranikumar">
-    <div>
-      <p class="tc">Written, designed and edited by</p>
-      <h2 class="big who">Nivedithan Baranikumar</h2>
-      <p class="lead">I'm finishing a BSc in Visual Communication in Chennai, and for the past year I've been doing the work alongside it. I like the whole loop: planning a post, making it, putting it out and checking what actually worked.</p>
-      <div class="roll" id="roll">
-        <div><span>Freelance digital marketing</span><b>Mar 2026 – now</b></div>
-        <div><span>Framer developer + social media, FX Media (Norway, remote)</span><b>2025 – 2026</b></div>
-        <div><span>BSc Visual Communication, SRM IST Chennai</span><b>2024 – 2027</b></div>
-        <div><span>Design</span><b>Photoshop, Figma, Canva, Adobe Express</b></div>
-        <div><span>Video</span><b>Premiere Pro · Sony a7 IV</b></div>
-        <div><span>Web</span><b>Framer, Claude Code</b></div>
-        <div><span>Marketing</span><b>Meta Ads, Google Ads, Buffer, Meta Business Suite</b></div>
-        <div><span>Languages</span><b>English, Tamil</b></div>
-      </div>
+  <div class="ai-grid">
+    <div class="term">
+      <div class="chrome"><i></i><i></i><i></i><span class="mono">script-to-video</span></div>
+      <pre class="mono" id="term"></pre>
+    </div>
+    <div class="tools">
+      <div class="tool"><span class="mono">Claude Code</span><b>Websites</b><p>I built the EESAN site and this portfolio with Claude Code: layout, code, animations and fixes. I test every page on desktop and phone before it goes live.</p></div>
+      <div class="tool"><span class="mono">Claude</span><b>Website copy + SEO</b><p>Page copy, service descriptions, meta descriptions and alt text, drafted fast and then edited so it sounds like the client, not like AI.</p></div>
+      <div class="tool"><span class="mono">Claude</span><b>Social content</b><p>Captions, carousel scripts, hooks and ad copy variations to test in Meta Ads. I pick, cut and rewrite.</p></div>
+      <div class="tool"><span class="mono">Claude</span><b>Plans + research</b><p>Content calendars, campaign plans and quick research on a client's market and competitors before I start.</p></div>
+      <div class="tool"><span class="mono">Gemini</span><b>Images + video</b><p>Visuals and short clips for concepts and drafts, mixed with my own footage and edits.</p></div>
+      <div class="tool"><span class="mono">Higgsfield</span><b>Animation</b><p>Turning stills into motion for reels and short-form video.</p></div>
+      <div class="tool"><span class="mono">My own setup</span><b>Script to video</b><p>A small Python pipeline: written script in, voiceover from an offline text-to-speech model, edit laid out. Idea to draft in an evening.</p></div>
+      <div class="tool"><span class="mono">The rule</span><b>I check everything</b><p>AI drafts, I decide. Facts, numbers and brand details are checked by me before anything is posted or shipped.</p></div>
     </div>
   </div>
 </section>
 
-<section class="end" id="contact">
-  <p class="tc">Fin? Not yet.</p>
-  <h2 class="big">Let's talk.</h2>
+<section class="about" id="about" data-chap="About">
+  <div class="ab-pic"><img src="assets/profile.webp" alt="Nivedithan Baranikumar" width="800" height="800" loading="lazy" decoding="async"><span class="mono">Fig. 1 · The editor</span></div>
+  <div class="ab-txt">
+    <p class="mono">Written, designed and edited by</p>
+    <h2 class="big split-chars">Nivedithan Baranikumar</h2>
+    <p class="lead">I'm finishing a BSc in Visual Communication in Chennai, and for the past year I've been doing the work alongside it. I like the whole loop: planning a post, making it, putting it out and checking what actually worked.</p>
+    <div class="facts">
+      <div><span>Freelance digital marketing</span><b>Mar 2026 – now</b></div>
+      <div><span>Framer developer + social media, FX Media (Norway, remote)</span><b>2025 – 2026</b></div>
+      <div><span>BSc Visual Communication, SRM IST Chennai</span><b>2024 – 2027</b></div>
+      <div><span>Design</span><b>Photoshop, Figma, Canva, Adobe Express</b></div>
+      <div><span>Video</span><b>Premiere Pro · Sony a7 IV</b></div>
+      <div><span>Web</span><b>Framer, Claude Code</b></div>
+      <div><span>Marketing</span><b>Meta Ads, Google Ads, Buffer, Meta Business Suite</b></div>
+      <div><span>Languages</span><b>English, Tamil</b></div>
+    </div>
+  </div>
+</section>
+
+<section class="end" id="contact" data-chap="Contact">
+  <p class="mono end-k">Fin? Not yet.</p>
+  <h2 class="end-h" id="endH">Let's talk.</h2>
   <div class="ticket">
     <div class="t-main">
-      <p class="tc">Admit one</p>
+      <p class="mono">Admit one</p>
       <p class="t-title">A conversation with Nive</p>
       <p class="t-sub">Internships and full-time roles in social media, content and digital marketing, from January 2027. Freelance projects welcome too.</p>
       <div class="btns">
-        <a class="fill" href="mailto:nivedithanbaranikumar28@gmail.com">Email me</a>
-        <a href="https://www.linkedin.com/in/nivedithan-baranikumar-424263412/" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="assets/Nivedithan-Baranikumar-Portfolio.pdf" target="_blank" rel="noopener">Portfolio PDF ↓</a>
+        <a class="btn fill" href="mailto:nivedithanbaranikumar28@gmail.com" data-mag>Email me</a>
+        <a class="btn" href="https://www.linkedin.com/in/nivedithan-baranikumar-424263412/" target="_blank" rel="noopener" data-mag>LinkedIn</a>
+        <a class="btn" href="assets/Nivedithan-Baranikumar-Portfolio.pdf" target="_blank" rel="noopener" data-mag>Portfolio PDF ↓</a>
       </div>
-      <p class="tc mail">nivedithanbaranikumar28@gmail.com</p>
+      <p class="mono mail">nivedithanbaranikumar28@gmail.com</p>
     </div>
     <div class="t-stub">
-      <div><span class="tc">Where</span><b>Chennai / Bengaluru / remote</b></div>
-      <div><span class="tc">When</span><b>From Jan 2027</b></div>
-      <div><span class="tc">Seat</span><b>Social · Video · Web</b></div>
+      <img src="assets/profile.webp" alt="" class="t-face" width="800" height="800" loading="lazy" decoding="async">
+      <p class="t-no mono">No. 2027 · Row N · Seat B</p>
+      <p class="t-name">Nive</p>
+      <i class="t-code" aria-hidden="true"></i>
     </div>
   </div>
 </section>
 
 </main>
 
-<footer class="foot tc"><span>© 2026 Nivedithan Baranikumar</span><span>Chennai · open to relocation</span><a href="#top">Back to top ↑</a></footer>
-
-<nav class="dots" aria-label="Sections"><a href="#top" data-t="Intro"></a><a href="#work" data-t="Work"></a><a href="#wall" data-t="Creative"></a><a href="#ai" data-t="AI"></a><a href="#about" data-t="About"></a><a href="#contact" data-t="Contact"></a></nav>
+<footer class="foot mono"><span>© 2026 Nivedithan Baranikumar</span><span>Chennai · open to relocation</span><a href="#top">Back to top ↑</a></footer>
 
 <div class="lightbox" id="lightbox" hidden><button type="button" aria-label="Close">✕</button><img alt=""></div>
 
 <script src="vendor/gsap.min.js"></script>
 <script src="vendor/ScrollTrigger.min.js"></script>
+<script src="vendor/SplitText.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script src="main.js"></script>
 </body>
 </html>
